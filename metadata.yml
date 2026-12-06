@@ -48,7 +48,7 @@ Docker Architecture:
   - ARM64
 Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos9eyo_v5.sif
 Model Size: 37.0
-Environment Size: 7923.0
+Environment Size: 7954.0
 Image Size: 3759.91
 Computational Performance 1: 40.18
 Computational Performance 2: 30.18
