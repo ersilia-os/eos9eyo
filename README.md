@@ -42,7 +42,7 @@ Below are the **Output Columns** of the model:
 
 ### Resource Consumption
 - **Model Size (Mb):** `37`
-- **Environment Size (Mb):** `7923`
+- **Environment Size (Mb):** `7954`
 - **Image Size (Mb):** `3759.91`
 
 **Computational Performance (seconds):**
