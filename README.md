@@ -1,6 +1,6 @@
 # Antimicrobial activity prediction against Helicobacter pylori from public ChEMBL data
 
-Bioactivity prediction of growth inhibition in Helicobacter pylori, trained as binary (active/inactive) classifiers from publicly available data in ChEMBL. Independent models are trained on multiple bioactivity datasets, corresponding to dose-response (MIC) assays, among others. A ranking score is provided for each model alongside a combined consensus score.
+Bioactivity prediction of growth inhibition in Helicobacter pylori, trained as binary (active/inactive) classifiers from publicly available data in ChEMBL. Independent models are trained on multiple bioactivity datasets, corresponding to dose-response (MIC) assays, among others. A single ranking score is provided.
 
 This model was incorporated on 2026-05-19.
 Last packaged on 2026-12-06.
@@ -24,12 +24,12 @@ Last packaged on 2026-12-06.
 ### Output
 - **Output Dimension:** `1`
 - **Output Consistency:** `Fixed`
-- **Interpretation:** Probability of antimicrobial activity against Helicobacter pylori from 1 ChEMBL-trained sub-model.
+- **Interpretation:** Rank score (calibrated against 50K drug-like molecules; 0.65 beats 99% of them) for antimicrobial activity against Helicobacter pylori from 1 ChEMBL-trained sub-model.
 
 Below are the **Output Columns** of the model:
 | Name | Type | Direction | Description |
 |------|------|-----------|-------------|
-| chembl_dose_response_0 | float | high | Probability from sub-model trained on ChEMBL dose-response low-data catch-all pool of 101 assays (779 compounds). Recommended threshold: 0.65. |
+| chembl_dose_response_0 | float | high | Rank score from sub-model trained on ChEMBL dose-response low-data catch-all pool of 101 assays (779 compounds). Calibrated against a reference library of 50K drug-like molecules so that a score of 0.65 is better than 99% of them. Recommended threshold: 0.65. |
 
 
 ### Source and Deployment
