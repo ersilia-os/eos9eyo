@@ -1,2 +1,2 @@
 name,type,direction,description
-chembl_dose_response_0,float,high,Probability from sub-model trained on ChEMBL dose-response low-data catch-all pool of 101 assays (779 compounds). Recommended threshold: 0.65.
+chembl_dose_response_0,float,high,Rank score from sub-model trained on ChEMBL dose-response low-data catch-all pool of 101 assays (779 compounds). Calibrated against a reference library of 50K drug-like molecules so that a score of 0.65 is better than 99% of them. Recommended threshold: 0.65.
