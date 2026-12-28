@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos9eyo",
+  "slug": "antimicrobial-activity-hpylori",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "Pools 101 ChEMBL MIC, MBC, MIC50 and MIC90 assays on several H. pylori strains. Active means a mean across assays of 10 uM or less, so 30 compounds active in some assay are labelled inactive. The output is a rank score, not a probability.",
+  "licence_note": "ChEMBL data, CC-BY-SA-3.0 (share-alike). All 101 assays are from literature sources.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "chembl_dose_response_0",
+      "status": "extracted",
+      "file": "data/chembl_dose_response_0.csv",
+      "n_rows": 779,
+      "n_positives": 305,
+      "label_type": "binarised",
+      "label_rule": "active if the mean of the compound's MIC, MBC, MIC50 and MIC90 values across assays is 10 uM or less and at least one of them, with relation = or <, is 10 uM or less; otherwise inactive",
+      "cut_chosen_by": "ersilia",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://eosvc-public.s3.amazonaws.com/chembl-antimicrobial-models/output/07_datasets/hpylori/DR_catchall.csv",
+      "source_key": "columns smiles and bin (dataset DR_catchall)",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "All 44 checkpoint files match by MD5 the pipeline's output/09_models/hpylori/DR_catchall. All 655 support vectors of the Morgan SVC are fingerprints of these molecules, with matching labels. Fit: https://github.com/ersilia-os/chembl-antimicrobial-models/blob/a8f7280b8296d437b3f019729057602544a030bc/scripts/09_fit_models_local.py (or 09_run_models.py), all rows. Labels: https://github.com/ersilia-os/chembl-antimicrobial-tasks/blob/87d23e342822dd192f08d5e2d2e149fcfb930cab/src/pooling_utils.py (merge_datasets), rebuilt from the 101 binarised assay files with no mismatch.",
+      "confidence": "high",
+      "note": "The final model was fitted on all 779 rows; 5-fold cross-validation served only to estimate performance, so there is no test set. The 779 compounds merge 1,500 compound-assay records from ChEMBL 36. Of these records 299 have the relation >, and their values enter the mean as if exact. No SMILES repeats; one group of 5 compounds with the same Morgan fingerprint (same connectivity, different InChIKey) has both labels. Descriptors: Morgan fingerprints, RDKit descriptors and CheMeleon (eos9o72). The output is a rank against 50,000 reference molecules."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
